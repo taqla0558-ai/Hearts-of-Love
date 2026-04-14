@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do You Love Me?</title>
+    <style>
+        /* تنسيق الصفحة العام */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffdee9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        #questionContainer {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+            width: 350px;
+            min-height: 400px;
+        }
+
+        h2 {
+            color: #d63384;
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .gif-space {
+            height: 150px;
+            margin-bottom: 20px;
+        }
+
+        .gif-space img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* تنسيق الأزرار */
+        .buttons {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #6c757d;
+            color: white;
+            position: absolute; /* ضروري لكي يتحرك بحرية */
+        }
+
+        /* شاشة النتيجة */
+        #resultContainer {
+            display: none;
+            text-align: center;
+        }
+
+        #resultContainer h1 {
+            color: #ff4d6d;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="questionContainer">
+        <div id="mainContent">
+            <div class="gif-space">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp5em5qZ2o5Z2o5Z2o5Z2o5Z2o5Z2o5Z2o5Z2o5Z2o5JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/L4lvBpHFmxcYfEUp9m/giphy.gif" alt="cute cat">
+            </div>
+            <h2>Do you love me?</h2>
+            <div class="buttons">
+                <button id="yesBtn">Yes</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="resultContainer">
+            <div class="gif-space">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp5em5qZ2o5Z2o5Z2o5Z2o5Z2o5Z2o5Z2o5Z2o5Z2o5JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/v6aO7zfH2DCoE/giphy.gif" alt="love cat">
+            </div>
+            <h1>I knew it! ❤️</h1>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionContainer = document.getElementById('questionContainer');
+        const mainContent = document.getElementById('mainContent');
+        const resultContainer = document.getElementById('resultContainer');
+
+        // كود هروب زر الرفض
+        noBtn.addEventListener("mouseover", () => {
+            // حساب أبعاد الحاوية لضمان عدم خروج الزر عنها
+            const containerWidth = questionContainer.offsetWidth - noBtn.offsetWidth;
+            const containerHeight = questionContainer.offsetHeight - noBtn.offsetHeight;
+
+            const newX = Math.floor(Math.random() * containerWidth);
+            const newY = Math.floor(Math.random() * containerHeight);
+
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+        });
+
+        // كود الضغط على "نعم"
+        yesBtn.addEventListener("click", () => {
+            mainContent.style.display = "none";
+            resultContainer.style.display = "block";
+        });
+    </script>
+</body>
+</html>
